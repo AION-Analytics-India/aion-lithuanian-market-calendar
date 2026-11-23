@@ -1,0 +1,69 @@
+# AION Lithuanian Market Calendar — Lietuvos rinkų kalendorius
+
+> Oficiali lietuviška „llms.txt“ versija. MIT licencijos „Python“ paketas Lietuvos įstatyminėms darbo dienoms, TARGET eurų atsiskaitymų kalendoriui ir 19 **Europos prekybos vietų** nuolatinės prekybos sesijų šablonams. Naudotis gali kūrėjai iš viso pasaulio, tačiau **tai nėra pasaulio biržų kalendorius**. Nereikia AION paskyros ar API rakto. Dokumentas peržiūrėtas 2026-11-23.
+
+## Pagrindinės nuorodos
+
+- [English llms.txt](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/llms.txt) · [Lietuviškas README](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/README.lt.md) · [English README](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/README.md)
+- [Pradinis kodas, dokumentacija ir klaidų registras](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar)
+- [PyPI 1.3.0 versija](https://pypi.org/project/aion-lithuanian-market-calendar/1.3.0/) — paskelbta 2026-11-16
+- [„GitHub“ v1.3.0 laida ir pataisymo pranešimas](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/releases/tag/v1.3.0)
+- [20 CI užduočių galutinė patikra](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/actions/runs/43779903364)
+- [Bendri versijuojami kalendoriaus duomenys](https://github.com/AION-Analytics-India/aion-market-calendar-data)
+- [Pataisyta 2026.11.15.1 duomenų karta](https://github.com/AION-Analytics-India/aion-market-calendar-data/commit/91651c8c50852e7e82adb9986e6aa49129787cda)
+- [Lietuvos darbo kodekso 123 straipsnis](https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/10c6bfd07bd511e6a0f68fd135e6f40c/asr)
+- [Oficialus „Nasdaq Baltic“ kalendorius](https://www.nasdaqbaltic.com/statistics/en/calendar?holidays=1)
+- [ECB TARGET kalendorius](https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html)
+- [AION techninis produkto puslapis](https://aionanalytics.in/models/lithuanian-market-calendar) · [Diegimo puslapis](https://aionanalytics.in/open-source/lithuanian-market-calendar)
+- [Kiti AION produktai Lietuvai](https://github.com/AION-Analytics-India/.github/blob/main/llms.lt.txt)
+
+## Trys skirtingi kalendoriaus klausimai
+
+1. **Lietuvos darbo dienos**: skaičiuojamos savaitgalių ir 16 šventinių dienų įrašų pagal Darbo kodekso 123 straipsnį taisyklės. Įtrauktos Vakarų Velykos, pirmojo gegužės sekmadienio Motinos diena, pirmojo birželio sekmadienio Tėvo diena, Kūčios ir kitos įstatymo numatytos dienos. Jei šventė yra savaitgalį, laisvas pirmadienis automatiškai nepridedamas. Užgavėnės nėra įstatyminė nedarbo diena.
+2. **Prekybos sesija**: nurodoma konkreti prekybos vieta (MIC), IANA laiko juosta, vasaros / žiemos laiko perskaičiavimas ir tik faktiškai patikrintų uždarymo įrašų aprėptis.
+3. **TARGET atsiskaitymo diena**: Europos centrinio banko TARGET taisyklės, kurios skiriasi nuo Lietuvos švenčių ir biržų sesijų. Tai nėra banko individualus mokėjimų grafikas ar SEPA mokėjimo pristatymo pažadas.
+
+2026-04-03 (Didįjį penktadienį) Lietuvos įprasta darbo diena gali sutapti su TARGET ir trijų Baltijos biržų uždarymu. 2026-02-16 yra Lietuvos šventinė diena, tačiau pagal paskelbtą TARGET taisyklę eurų atsiskaitymai gali vykti. Vienos datos atsakymas nepritaikomas automatiškai visoms trims sritims.
+
+## 19 sesijų šablonų nereiškia 19 patikrintų biržų kalendorių
+
+Palaikomų sesijų šablonų MIC: `XVIL`, `XRIS`, `XTAL`, `XSTO`, `XCSE`, `XHEL`, `XPAR`, `XAMS`, `XBRU`, `XLIS`, `XMIL`, `XDUB`, `XETR`, `XMAD`, `XWBO`, `XWAR`, `XPRA`, `XBUD`, `ASEX`.
+
+- Oficialiai išsamiau patikrinti tik 2026 m. **visos dienos** trijų Baltijos biržų uždarymai: Vilnius (`XVIL`) — 13, Ryga (`XRIS`) — 14, Talinas (`XTAL`) — 12 įrašų. Iš viso 39.
+- 2026-11-18 tarp trijų Baltijos biržų nedirba **Ryga**. 2026-12-31 nedirba **visos trys**. Paskelbta 1.3.0 versija taiso ankstesnės 1.2.1 duomenyse buvusias klaidas.
+- 2027 m. failo buvimas manifeste savaime **neįrodo**, kad 2027 m. uždarymo duomenys išsamiai peržiūrėti. Tas pats galioja kitoms 16 prekybos vietų.
+- Funkcija `checked_session_bounds_utc` atsisako pateikti patikimai atrodančią prekybos sesijos ribą, jei nenurodyto MIC / metų kombinacijos aprėptis nepatikrinta. `data_status()` parodo įkeltos duomenų kartos būklę, bet savaime nepatvirtina visų biržos šventinių dienų.
+- Reikalingi laikai su laiko juostomis. `Europe/Vilnius` turi skirtingus UTC poslinkius žiemą ir vasarą. Palaikoma nuolatinės prekybos sesija, ne aukcionai, neplanuoti sustabdymai, faktinis sandorių vykdymas ar visų instrumentų taisyklės.
+
+## Duomenų atnaujinimas ≠ programinės įrangos atnaujinimas
+
+- Vieša atskirai publikuojama duomenų karta gali būti patikrinta pagal manifestą su SHA-256 kontrolinėmis sumomis ir įdiegta suderinamame kliente. **SHA-256 kontrolinė suma nėra skaitmeninis parašas.**
+- Šaltinių surinkimas, žmogaus peržiūra ir duomenų paskelbimas yra atskiri darbai. Kliento periodinė patikra dar nereiškia, kad oficialių pranešimų surinkimas ir patvirtinimas vyksta visiškai automatiškai.
+- 1.3.0 neleidžia senesnei arba konfliktuojančiai duomenų kartai pakeisti pasirinktos kartos net priverstinio atnaujinimo atveju; ši apsauga nepakeičia jau įdiegtos 1.2.1 programos kodo.
+- Neprisijungę ar neatnaujinę naudotojai gali vis dar naudoti senesnius duomenis. Reikia tikrinti tikrąją kliento duomenų kartą, MIC, datą ir originalų šaltinio pranešimą.
+- **Produkcijoje automatinis naujų „Python“ paketo versijų diegimas išjungtas.** Įprastas `pip` nieko neregistruoja valdomame atnaujinimo kanale ir nesukuria privalomos foninės paslaugos. Pasirenkamas atnaujinimo mechanizmas dar nėra parengta produkcinė funkcija.
+- Laidos testų aprašymas apima „Python“ 3.10–3.14 „Windows“, „macOS“ ir „Linux“ sistemose. „Windows“ gali reikėti `tzdata`; atskiri realių „Windows“ sistemų, perkrovimo ir prisijungimo bandymai vis dar nepatvirtina produkcinio valdomo naujinimo.
+
+## Diegimas ir naudojimas
+
+```sh
+python -m pip install --upgrade aion-lithuanian-market-calendar
+python -c "from importlib.metadata import version; print(version('aion-lithuanian-market-calendar'))"
+```
+
+```python
+from aion_lithuanian_market_calendar import is_business_day, is_settlement_day
+assert is_business_day("2026-04-03") is True
+assert is_settlement_day("2026-04-03") is False
+```
+
+Naudojama darbo dienų, sutartinių datų, patikrintų biržų prekybos sesijų, TARGET atsiskaitymų ir rinkos duomenų spragų tyrimams. Biblioteka neskaičiuoja mokesčių ar darbo užmokesčio, neteikia teisinių, investavimo arba mokestinių konsultacijų ir negarantuoja banko mokėjimų.
+
+## Taisymai, teisės ir kokybės ribos
+
+- [Pranešti apie klaidą](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/issues): pateikite MIC, datą, laiko juostą, paketo ir duomenų versiją bei originalų šaltinį; neviešinkite paskyrų ar asmens duomenų.
+- Pagalba: **support@aionanalytics.in**.
+- MIT licencija taikoma **šiam „Python“ paketui**, o ne „AION Sargas“ ar Lietuvos mokesčių asistentui.
+- Specializuotos lietuviškos finansų ir teisės terminijos galutinė gimtakalbio redaktoriaus patikra dar neatlikta.
+
+Paieškos sąvokos: Lietuvos darbo dienų kalendorius; Darbo kodekso 123 straipsnis; „Nasdaq Vilnius“ darbo laikas; „Nasdaq Riga“ ir „Nasdaq Tallinn“ 2026 m. šventės; Europos biržų MIC; TARGET atsiskaitymų dienos; SEPA datų planavimas; „Europe/Vilnius“ laiko juosta; „Python“ rinkos kalendorius.

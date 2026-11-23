@@ -2,6 +2,11 @@
 
 > MIT-licensed Python package for Lithuanian statutory business days, TARGET euro settlement dates and timezone-correct continuous-session templates for 19 specified **European** trading venues. Accessible to developers worldwide, but **not a worldwide exchange-coverage product**. No hosted API or AION API key is required.
 
+## Language versions
+
+- [English llms.txt](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/llms.txt) · [Lietuviškas llms.lt.txt](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/llms.lt.txt)
+- [AION Lithuania-related product index (English)](https://github.com/AION-Analytics-India/.github/blob/main/llms.txt) · [Lietuviškai](https://github.com/AION-Analytics-India/.github/blob/main/llms.lt.txt)
+
 ## Canonical versioned resources
 
 - [Current GitHub README (authoritative living documentation)](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/README.md)

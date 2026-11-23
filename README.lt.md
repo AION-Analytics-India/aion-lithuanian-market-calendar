@@ -1,5 +1,7 @@
 # aion-lithuanian-market-calendar
 
+**Mašininiu būdu skaitomi aprašai:** [lietuviškai `llms.lt.txt`](llms.lt.txt) · [English `llms.txt`](llms.txt) · [Visi trys su Lietuva susiję produktai](https://github.com/AION-Analytics-India/.github/blob/main/llms.lt.txt).
+
 **Naujausia paskelbta versija: 1.3.0 (2026-11-16).** [PyPI paketas](https://pypi.org/project/aion-lithuanian-market-calendar/1.3.0/) · [„GitHub“ laidos informacija](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/releases/tag/v1.3.0) · [Patikslintas rinkų kalendorius](https://github.com/AION-Analytics-India/aion-market-calendar-data/commit/91651c8c50852e7e82adb9986e6aa49129787cda).
 
 1.3.0 versijoje pateikti ištaisyti trijų Baltijos biržų 2026 m. duomenys. Lietuvos švenčių dienų skaičiavimo ir TARGET atsiskaitymo taisyklės nepasikeitė. Aprašytos 19 **Europos** prekybos vietų nepertraukiamos prekybos sesijos, tačiau išsamiai pagal oficialius 2026 m. uždarymo įrašus patikrintos trys Baltijos biržos (XVIL, XRIS, XTAL), o ne visų pasaulio biržų kalendoriai.

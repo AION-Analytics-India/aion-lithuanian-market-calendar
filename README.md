@@ -1,5 +1,7 @@
 # aion-lithuanian-market-calendar
 
+**Machine-readable documentation:** [English `llms.txt`](llms.txt) · [Lietuviškas `llms.lt.txt`](llms.lt.txt) · [All three Lithuanian products](https://github.com/AION-Analytics-India/.github/blob/main/llms.txt).
+
 **Lithuanian and European market calendar. Local-time continuous-session templates
 for 19 European venues, statutory Lithuanian holidays computed from law, and
 maintained exchange-closure data that can refresh without a new wheel.**
