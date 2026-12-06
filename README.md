@@ -25,6 +25,17 @@ atsinaujina patys.**
 
 ---
 
+## First useful check · Pirmasis patikrinimas
+
+```python
+from aion_lithuanian_market_calendar import is_business_day, is_settlement_day
+
+print(is_business_day("2026-04-03"))    # True: Good Friday is a business day in Lithuania
+print(is_settlement_day("2026-04-03"))  # False: TARGET does not settle
+```
+
+No AION API credentials required. `pip install aion-lithuanian-market-calendar` installs the maintained release from PyPI.
+
 ## Where this package lives · Kur rasti paketą
 
 | | |
@@ -73,17 +84,6 @@ python -c "from importlib.metadata import version; print(version('aion-lithuania
 pip does not automatically push package-specific upgrade notifications to every historical installer. Subscribe to the [PyPI release RSS feed](https://pypi.org/rss/project/aion-lithuanian-market-calendar/releases.xml) or use **Watch > Custom > Releases** on [GitHub](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar). Ordinary installations do not check software versions on import or during calculations. The [optional updater](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/docs/UPDATES.md) requires separate enrollment; its notification-only mode offers the installed/available versions, release notes and upgrade instructions, supports acknowledgement and offline mode, and has a CLI fallback.
 
 **Lietuviškai (pataisų pranešimas):** Pagal [„Nasdaq Baltic“ oficialų prekybos kalendorių](https://www.nasdaqbaltic.com/statistics/en/calendar?holidays=1) 2026 m. lapkričio 18 d. iš trijų Baltijos biržų nedirba tik Ryga (`XRIS`), o gruodžio 31 d. prekyba nevyksta Vilniuje (`XVIL`), Rygoje (`XRIS`) ir Taline (`XTAL`). Kartu su 1.2.1 pateikti duomenys šiais atvejais gali klaidinti. Nauja lietuviška techninė redakcija laukia gimtakalbio finansų ir teisės terminijos peržiūros.
-
-## First useful check · Pirmasis patikrinimas
-
-```python
-from aion_lithuanian_market_calendar import is_business_day, is_settlement_day
-
-print(is_business_day("2026-04-03"))    # True: Good Friday is a business day in Lithuania
-print(is_settlement_day("2026-04-03"))  # False: TARGET does not settle
-```
-
-No AION API credentials required. `pip install aion-lithuanian-market-calendar` installs the maintained release from PyPI.
 
 ## Previous release: 1.1.0 · Ankstesnė versija: 1.1.0
 

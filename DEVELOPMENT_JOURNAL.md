@@ -13,3 +13,8 @@ Native CI 43700243486 exposed Windows short-path comparison and missing test-onl
 ## 2026-11-16 - public documentation closure
 
 Verified the published 1.3.0 registry record and current canonical README. Corrected stale release/coverage wording in SITE_MAP.md and added docs/PUBLICATION_STATUS_20261116.md. Preserved original candidate journals and immutable release artifacts. Provider readback and remaining description-metadata limits are documented separately from code validation. NO_MAP_IMPACT runtime: no code, data, updater activation or deployment topology changed; documentation ownership and proof are mapped.
+
+
+## 2026-12-06 - README: the first useful check comes before the release notes
+
+Owner request to fix developer discovery. The two-line "First useful check" example was at line 77, below the release notes and the 1.2.1 correction notice; it is now the first section, before "Where this package lives". Pure move: no line was added, removed or reworded (checked by script), so no new Lithuanian text needs review. The example's two results were re-run against 1.3.0 from PyPI on 6 December 2026 (True, False). The PyPI page keeps the 1.3.0 README until the next release. NO_MAP_IMPACT: README and this journal only.
