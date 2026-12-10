@@ -11,3 +11,5 @@ Added checked_session_bounds_utc as an optional strict interface for venue/year 
 
 
 2026-11-16: CAL-PUBLIC-DOCS publication evidence added at docs/PUBLICATION_STATUS_20261116.md; current release status in SITE_MAP.md reconciled to live PyPI. Historical release/candidate evidence retained. No runtime component, API, data-flow edge or automatic installer activated.
+
+2026-12-10: CITATION.cff added at the root (version 1.3.0, released 2026-11-16 per PyPI; MIT; author AION Analytics; validated with cffconvert 2.0.0 against schema 1.2.0). README.md now opens with what the package does and `pip install aion-lithuanian-market-calendar`; the machine-readable documentation line moved below it, all other text unchanged. Documentation only; no runtime component, API, data flow or release changed.

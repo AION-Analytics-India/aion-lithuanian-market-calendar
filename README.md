@@ -1,7 +1,5 @@
 # aion-lithuanian-market-calendar
 
-**Machine-readable documentation:** [English `llms.txt`](llms.txt) · [Lietuviškas `llms.lt.txt`](llms.lt.txt) · [All three Lithuanian products](https://github.com/AION-Analytics-India/.github/blob/main/llms.txt).
-
 **Lithuanian and European market calendar. Local-time continuous-session templates
 for 19 European venues, statutory Lithuanian holidays computed from law, and
 maintained exchange-closure data that can refresh without a new wheel.**
@@ -10,6 +8,12 @@ A session template is not a verified holiday calendar for every venue.
 **Lietuvos ir Europos rinkų kalendorius. Teisingos laiko juostos prekybos sesijos
 19 ES biržų, apskaičiuotos Lietuvos šventės ir biržų švenčių duomenys, kurie
 atsinaujina patys.**
+
+```sh
+pip install aion-lithuanian-market-calendar
+```
+
+**Machine-readable documentation:** [English `llms.txt`](llms.txt) · [Lietuviškas `llms.lt.txt`](llms.lt.txt) · [All three Lithuanian products](https://github.com/AION-Analytics-India/.github/blob/main/llms.txt).
 
 [![PyPI](https://img.shields.io/pypi/v/aion-lithuanian-market-calendar)](https://pypi.org/project/aion-lithuanian-market-calendar/)
 [![AION Analytics (India)](https://img.shields.io/badge/AION-Analytics%20(India)-00D4FF)](https://aionanalytics.in/open-source/lithuanian-market-calendar)

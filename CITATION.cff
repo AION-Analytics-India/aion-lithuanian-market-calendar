@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "aion-lithuanian-market-calendar"
+abstract: "Lithuanian and European market calendar: timezone-correct trading sessions for 19 EU venues, computed Lithuanian holidays, and exchange holiday data that updates itself without a release."
+authors:
+  - name: "AION Analytics"
+version: "1.3.0"
+date-released: "2026-11-16"
+license: MIT
+repository-code: "https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar"
+url: "https://aionanalytics.in/open-source/lithuanian-market-calendar"

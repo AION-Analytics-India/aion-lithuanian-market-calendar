@@ -14,7 +14,7 @@ Tracked files. Ignored local items: `dist/`, `src/*.egg-info/`, `.pytest_cache/`
 
 ```
 aion-lithuanian-market-calendar/
-├── README.md (English and Lithuanian)  README.lt.md (Lithuanian)  CHANGELOG.md  CONTRIBUTING.md  LICENSE  pyproject.toml  .gitignore
+├── README.md (English and Lithuanian)  README.lt.md (Lithuanian)  CHANGELOG.md  CONTRIBUTING.md  LICENSE  pyproject.toml  .gitignore  CITATION.cff (citation metadata, added 10 December 2026)
 ├── AGENTS.md  CLAUDE.md  SITE_MAP.md   agent contract, agent entry point, this map
 ├── .github/workflows/  test.yml (push, PR, monthly cron)   publish.yml (tag v*)
 ├── src/aion_lithuanian_market_calendar/
