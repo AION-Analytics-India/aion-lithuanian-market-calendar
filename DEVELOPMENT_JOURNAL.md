@@ -28,3 +28,11 @@ Python 3.12 on Linux passed all 188 package tests, including the full-year 19-ve
 ## 2026-12-26 - 1.3.1 prepared: reviewed 2027 Baltic closures
 
 Owner: fix the Lithuanian calendar's 2027 dates, then repeat the publishing workflow. The 2027 file was a September draft. Nasdaq Baltic's trading-holiday table now lists 2027 per venue; the same parser reproduces 36 of 39 rows of the November 2026 review (the 3 others, 25 December 2026, are missing from Nasdaq's own table today). The Linux checkout had diverged from GitHub (4 local commits, 3 remote); the release branch starts from GitHub main and ports the local-only records; the old branch is kept as archive/linux-local-main-20261123. Published clients 1.0.2 to 1.3.0 adopt the new data and answer the per-venue checks correctly.
+
+## 2026-12-26 - 1.3.1 published
+
+Owner approval in writing ("yes publish them... and update all public platforms along with model page on the website"), phrase GO LITHUANIA 1.3.1 2027 DATA. Verify run 51916536314 passed on its third attempt: the first and second attempts had macOS jobs cancelled for GitHub runner capacity, not failures. Preflight 51922229486's predecessor 51920869404 passed; publish run 51922229486 from tag v1.3.1 (annotated, on d163654) uploaded both files by Trusted Publishing. Read back from PyPI: wheel e7007f7af7465b2f8274cb8e3eea9eb7a6dc25bfd286033f6cf34b47d7b0ccf3, sdist 404ef7568ea7c8eebf7ea0b3f26d39dded5bbb6a7d09f597fd04783e39a471db, provenance present for both. GitHub release v1.3.1 with both files; main fast-forwarded to d163654. An installed 1.3.1 answers every 2027 day of the three venues as the Nasdaq table does (1095 checks).
+
+Mistake: the first verify run (51914855922) failed in every artifact and lifecycle job because scripts/verify_artifacts.py and scripts/verify_managed_lifecycle.py still named 1.3.0; fixed in d163654. These two scripts run only in CI, so a version bump must grep scripts/ and .github/ for the old version, not rely on the local test suite.
+
+Open: for a year without exchange data (2028 today) is_trading_day answers True, including on Lithuanian public holidays; the owner has been told.
