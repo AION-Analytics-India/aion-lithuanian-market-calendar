@@ -15,3 +15,5 @@ Added checked_session_bounds_utc as an optional strict interface for venue/year 
 2026-12-10: CITATION.cff added at the root (version 1.3.0, released 2026-11-16 per PyPI; MIT; author AION Analytics; validated with cffconvert 2.0.0 against schema 1.2.0). README.md now opens with what the package does and `pip install aion-lithuanian-market-calendar`; the machine-readable documentation line moved below it, all other text unchanged. Documentation only; no runtime component, API, data flow or release changed.
 
 2026-11-23 - Verified the existing publisher-to-client boundary on Linux, including actual adoption of an older client's data into a verified cache. Updated SITE_MAP.md with the separate operational status of upstream source discovery. No runtime components or data dependencies changed.
+
+2026-12-26 (1.3.1 prepared): bundled data gains the reviewed 2027 Baltic closures (shared data lt 2026.12.26.1); __init__ gains _REVIEWED_BALTIC_2027 and a per-year review table; publish.yml requires PyPI provenance; verify-review and the publication gate point at release/lt-1.3.1-20261226. New test file tests/test_calendar_2027.py. No new dependency or network path.

@@ -6,6 +6,7 @@
 
 - [English llms.txt](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/llms.txt) · [Lietuviškas README](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/README.lt.md) · [English README](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/blob/main/README.md)
 - [Pradinis kodas, dokumentacija ir klaidų registras](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar)
+- [PyPI 1.3.1 versija](https://pypi.org/project/aion-lithuanian-market-calendar/1.3.1/) - paskelbta 2026-12-26
 - [PyPI 1.3.0 versija](https://pypi.org/project/aion-lithuanian-market-calendar/1.3.0/) — paskelbta 2026-11-16
 - [„GitHub“ v1.3.0 laida ir pataisymo pranešimas](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/releases/tag/v1.3.0)
 - [20 CI užduočių galutinė patikra](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/actions/runs/43779903364)
@@ -31,7 +32,7 @@ Palaikomų sesijų šablonų MIC: `XVIL`, `XRIS`, `XTAL`, `XSTO`, `XCSE`, `XHEL`
 
 - Oficialiai išsamiau patikrinti tik 2026 m. **visos dienos** trijų Baltijos biržų uždarymai: Vilnius (`XVIL`) — 13, Ryga (`XRIS`) — 14, Talinas (`XTAL`) — 12 įrašų. Iš viso 39.
 - 2026-11-18 tarp trijų Baltijos biržų nedirba **Ryga**. 2026-12-31 nedirba **visos trys**. Paskelbta 1.3.0 versija taiso ankstesnės 1.2.1 duomenyse buvusias klaidas.
-- 2027 m. failo buvimas manifeste savaime **neįrodo**, kad 2027 m. uždarymo duomenys išsamiai peržiūrėti. Tas pats galioja kitoms 16 prekybos vietų.
+- Nuo 1.3.1 versijos trijų Baltijos biržų 2027 m. visos dienos uždarymai taip pat tikrinami pagal "Nasdaq Baltic" lentelę: Vilnius (XVIL) - 11, Ryga (XRIS) - 10 ir Talinas (XTAL) - 10 įrašų. Kitų 16 prekybos vietų atveju vien tai, kad manifestuose yra metų failas, savaime neįrodo, kad jų uždarymo atvejai buvo peržiūrėti.
 - Funkcija `checked_session_bounds_utc` atsisako pateikti patikimai atrodančią prekybos sesijos ribą, jei nenurodyto MIC / metų kombinacijos aprėptis nepatikrinta. `data_status()` parodo įkeltos duomenų kartos būklę, bet savaime nepatvirtina visų biržos šventinių dienų.
 - Reikalingi laikai su laiko juostomis. `Europe/Vilnius` turi skirtingus UTC poslinkius žiemą ir vasarą. Palaikoma nuolatinės prekybos sesija, ne aukcionai, neplanuoti sustabdymai, faktinis sandorių vykdymas ar visų instrumentų taisyklės.
 

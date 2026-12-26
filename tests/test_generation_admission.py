@@ -12,10 +12,14 @@ from aion_lithuanian_market_calendar import store
 
 
 @pytest.mark.parametrize("force", [True, False])
-@pytest.mark.parametrize("version,expected", [("2026.11.15.1", "conflicting generation refused"),
+@pytest.mark.parametrize("version,expected", [("BUNDLED", "conflicting generation refused"),
                                               ("2026.10.25", "older generation refused")])
 def test_relabelled_timestamp_does_not_authorize_generation(monkeypatch, tmp_path, force, version, expected):
+    # "BUNDLED" is the bundled dataset version itself (2026.11.15.1 until 1.3.0, 2026.12.26.1 from 1.3.1): the same
+    # version with a different file hash is a conflicting generation; an earlier version is an older one.
     m = json.loads((store.BUNDLED_DIR / "manifest.json").read_bytes())
+    if version == "BUNDLED":
+        version = m["dataset_version"]
     m.update(dataset_version=version, last_updated="2099-01-01T00:00:00+00:00")
     m["files"]["holidays_2026.json"] = "0" * 64
     def fetch(url):

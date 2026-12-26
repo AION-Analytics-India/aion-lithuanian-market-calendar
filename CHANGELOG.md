@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.1 (2026-12-26): reviewed 2027 Baltic closures
+
+- Bundles the 2027 full-day closures of Nasdaq Vilnius (11), Riga (10) and Tallinn (10) from the Nasdaq Baltic trading-holiday table, read 26 December 2026 (shared data `lt` dataset 2026.12.26.1). The earlier 2027 file was an unreviewed draft from September: it gave Riga and Tallinn the Lithuanian holidays, listed weekend dates and had a 12:30 close on 31 December 2027, which is a full closure on all three venues.
+- `checked_session_bounds_utc` accepts the reviewed 2027 data of these three venues, pinned by hash as for 2026; other venue-years are still refused.
+- The Nasdaq table does not list 2 November 2027 (All Souls' Day, a Lithuanian public holiday) for Vilnius; `is_public_holiday` reports it, `is_trading_day` follows the exchange table. Recheck before that date.
+- Lithuanian statutory holidays and TARGET rules are unchanged. Installs that may refresh their data receive the 2027 closures without upgrading; offline installs need 1.3.1.
+- Release controls: the publish job sets `attestations: true` and fails unless PyPI shows provenance for every uploaded file.
+- New Lithuanian text in README.lt.md and llms.lt.txt is a DeepL draft and is awaiting native-speaker review.
+- Tests: tests/test_calendar_2027.py (each venue's published closures, every other weekday trading, national holidays kept per venue, 31 December full closure, public holidays separate, checked bounds); the generation-admission test reads the bundled version instead of a fixed one.
+
 ## 1.3.0: Baltic data and client integrity
 
 - Bundles the reviewed Nasdaq Baltic 2026 closures (Vilnius 13, Riga 14, Tallinn 12); Riga closes November 18 and all three close December 31. Legacy fallback venue answers are unchanged.

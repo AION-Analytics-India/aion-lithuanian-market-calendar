@@ -8,7 +8,9 @@ def test_verified_venue_and_year_only(monkeypatch,tmp_path):
     monkeypatch.setattr(store,'CACHE_DIR',tmp_path)
     assert checked_session_bounds_utc(date(2026,12,31),'XVIL') is None
     assert checked_session_bounds_utc(date(2026,11,18),'XVIL') is not None
-    for day,mic in [(date(2026,2,16),'XPAR'),(date(2099,2,16),'XVIL'),(date(2027,2,16),'XVIL')]:
+    # 2027 Baltic closures are reviewed since 1.3.1: 16 February 2027 is a Vilnius closure, so no session.
+    assert checked_session_bounds_utc(date(2027,2,16),'XVIL') is None
+    for day,mic in [(date(2026,2,16),'XPAR'),(date(2099,2,16),'XVIL'),(date(2028,2,16),'XVIL')]:
         with pytest.raises(ValueError,match='verified'): checked_session_bounds_utc(day,mic)
 
 def test_damaged_new_generation_retains_previous(monkeypatch,tmp_path):

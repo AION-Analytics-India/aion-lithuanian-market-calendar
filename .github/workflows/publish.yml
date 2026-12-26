@@ -3,7 +3,7 @@ name: publish
 # No automatic tag upload. Founder GO binds exact source/run/artifact hashes.
 on:
   push:
-    branches: [release/lt-1.3.0-20261116]
+    branches: [release/lt-1.3.1-20261226]
   workflow_dispatch:
     inputs:
       mode:
@@ -20,7 +20,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: calendar-pypi-1.3.0
+  group: calendar-pypi-1.3.1
   cancel-in-progress: false
 
 jobs:
@@ -98,8 +98,30 @@ jobs:
           APPROVED_WHEEL: ${{ inputs.wheel_sha256 }}
           APPROVED_SDIST: ${{ inputs.sdist_sha256 }}
         run: |
-          printf '%s  %s\n%s  %s\n' "$APPROVED_WHEEL" 'approved/accepted/dist/aion_lithuanian_market_calendar-1.3.0-py3-none-any.whl' "$APPROVED_SDIST" 'approved/accepted/dist/aion_lithuanian_market_calendar-1.3.0.tar.gz' | sha256sum --check
+          printf '%s  %s\n%s  %s\n' "$APPROVED_WHEEL" 'approved/accepted/dist/aion_lithuanian_market_calendar-1.3.1-py3-none-any.whl' "$APPROVED_SDIST" 'approved/accepted/dist/aion_lithuanian_market_calendar-1.3.1.tar.gz' | sha256sum --check
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
         with:
           packages-dir: approved/accepted/dist/
           skip-existing: false
+          # PEP 740 provenance through Trusted Publishing; explicit so a later edit cannot silently drop it.
+          attestations: true
+      - name: Verify PyPI provenance for every uploaded file
+        shell: python
+        run: |
+          import json, pathlib, sys, time, urllib.request
+          files = sorted(p.name for p in pathlib.Path('approved/accepted/dist').iterdir() if p.suffix in ('.whl', '.gz'))
+          version = files[0].split('-')[1].removesuffix('.tar.gz')
+          missing = []
+          for name in files:
+              url = f'https://pypi.org/integrity/aion-lithuanian-market-calendar/{version}/{name}/provenance'
+              for attempt in range(10):
+                  try:
+                      doc = json.loads(urllib.request.urlopen(url, timeout=30).read())
+                      print(name, 'provenance OK', json.dumps(doc['attestation_bundles'][0]['publisher']))
+                      break
+                  except Exception:
+                      time.sleep(30)
+              else:
+                  missing.append(name)
+          if missing:
+              sys.exit('No PyPI provenance for: ' + ', '.join(missing))

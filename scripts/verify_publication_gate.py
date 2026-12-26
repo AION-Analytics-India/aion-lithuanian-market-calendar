@@ -14,7 +14,8 @@ import zipfile
 
 REPO = 'AION-Analytics-India/aion-lithuanian-market-calendar'
 PROJECT = 'aion-lithuanian-market-calendar'
-VERSION = '1.3.0'
+VERSION = '1.3.1'
+APPROVAL = 'GO LITHUANIA 1.3.1 2027 DATA'
 ARTIFACT = 'calendar-candidate'
 OS = ('ubuntu-24.04', 'macos-15', 'windows-2022')
 PYTHON = ('3.10', '3.11', '3.12', '3.13', '3.14')
@@ -95,13 +96,13 @@ def validate_gate(run, jobs, artifact, inventory, *, source_sha, wheel_sha, sdis
         raise ValueError('Running workflow differs from approved source')
     if mode not in ('preflight', 'publish'):
         raise ValueError('Unknown publication mode')
-    if mode == 'publish' and (ref != 'refs/tags/v1.3.0' or approval != 'GO LITHUANIA 1.3.0 CORRECTNESS ONLY'):
+    if mode == 'publish' and (ref != f'refs/tags/v{VERSION}' or approval != APPROVAL):
         raise ValueError('Exact tag and founder approval required')
     if run.get('head_sha') != source_sha or run.get('conclusion') != 'success' or run.get('status') != 'completed':
         raise ValueError('Accepted run is not green for approved source')
     if run.get('repository', {}).get('full_name') != REPO or run.get('head_repository', {}).get('full_name') != REPO:
         raise ValueError('Foreign/fork run refused')
-    if run.get("head_branch") != "release/lt-1.3.0-20261116":
+    if run.get("head_branch") != "release/lt-1.3.1-20261226":
         raise ValueError("Wrong release acceptance branch")
     if run.get('path') != '.github/workflows/verify-review.yml' or run.get('event') not in ('push', 'workflow_dispatch'):
         raise ValueError('Wrong acceptance workflow/event')

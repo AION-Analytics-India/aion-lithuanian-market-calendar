@@ -53,7 +53,15 @@ No AION API credentials required. `pip install aion-lithuanian-market-calendar` 
 
 Install only from PyPI · Diekite tik iš PyPI: `pip install aion-lithuanian-market-calendar`
 
-## Published release: 1.3.0 (16 November 2026)
+## Published release: 1.3.1 (26 December 2026): 2027 Baltic closures
+
+**[Install 1.3.1 from PyPI](https://pypi.org/project/aion-lithuanian-market-calendar/1.3.1/)** · **[GitHub v1.3.1 release](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/releases/tag/v1.3.1)**
+
+Version 1.3.1 bundles the reviewed 2027 full-day closures of the three Baltic exchanges, from the Nasdaq Baltic trading-holiday table (read 26 December 2026): Vilnius (XVIL) 11, Riga (XRIS) 10 and Tallinn (XTAL) 10. Each exchange keeps its own national holidays (16 February Vilnius, 24 February and 20 August Tallinn, 4 May and 18 November Riga); 31 December 2027 is a full closure on all three, with no early close. The earlier 2027 file was an unreviewed draft that gave Riga and Tallinn the Lithuanian holidays and a 12:30 close on 31 December. `checked_session_bounds_utc` now answers for these three venues in 2027 as it does in 2026. Lithuanian statutory holidays and TARGET rules are unchanged. The Nasdaq table does not list 2 November 2027 (All Souls' Day, a Lithuanian public holiday) for Vilnius; check the table again before that date.
+
+Calendar data and Python code update separately: an installed 1.3.0 (or 1.2.1 and later) that may refresh its data receives the reviewed 2027 closures at its next daily check; offline installs need 1.3.1. A data refresh never installs Python code.
+
+## 1.3.0 (16 November 2026)
 
 **[Install 1.3.0 from PyPI](https://pypi.org/project/aion-lithuanian-market-calendar/1.3.0/)** · **[GitHub v1.3.0 release and correction advisory](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar/releases/tag/v1.3.0)**
 
@@ -317,9 +325,10 @@ The **published 1.3.0 artifacts** passed [20/20 final CI jobs](https://github.co
 
 ### Limitations and operational safeguards
 
-- Only three Baltic markets received complete source review of **2026
-  venue-specific full-day closures in the 1.3.0 bundle**. Other venue
-  holiday lists and years are not equivalent to verified coverage.
+- Only three Baltic markets received complete source review of **2026 and
+  2027 venue-specific full-day closures** (2026 in the 1.3.0 bundle, 2027 in
+  1.3.1). Other venue holiday lists and years are not equivalent to verified
+  coverage.
 - The old 1.2.1 **bundled** Baltic data had identified correctness defects; the public corrected dataset can refresh compatible clients, and 1.3.0 bundles the reviewed correction. An offline or force-refreshed 1.2.1 installation can remain stale. Public data repairs and PyPI software upgrades remain independent.
 - `data_status()` is required to understand bundled, cached or rule-only
   data and dataset freshness; a calculated statutory holiday does not prove a

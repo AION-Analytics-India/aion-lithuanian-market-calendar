@@ -99,7 +99,7 @@ __all__ = [
     "__version__",
 ]
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 #: Nasdaq Vilnius continuous trading, local time. Kept deliberately simple:
 #: session times are the one part of an exchange calendar that does change by
@@ -228,6 +228,16 @@ _REVIEWED_BALTIC_2026 = {
 }
 
 
+# Official Nasdaq Baltic 2027 closure review (trading-holiday table read 26 December 2026; review record
+# ingest/sources/nasdaq_baltic_2027.json in aion-market-calendar-data), pinned the same way as 2026.
+_REVIEWED_BALTIC_2027 = {
+    "XVIL": "b60742393f4c2f306cac6c1a7c4c66781fe82a01c5a62689a3f2f96f5297b4f1",
+    "XRIS": "092be898726e22a44a61437bbcaf335b3b36b8dd7f37d4627fe5b794264088ba",
+    "XTAL": "797b0f331ba92dbb20d5c8a7115169d1de57d57dc84af63fb82348e681ef9aaa"
+}
+_REVIEWED_BALTIC = {2026: _REVIEWED_BALTIC_2026, 2027: _REVIEWED_BALTIC_2027}
+
+
 def checked_session_bounds_utc(day: date, venue: str = "XVIL"):
     """Return a session only for a reviewed venue/year and data generation."""
     import hashlib
@@ -238,10 +248,11 @@ def checked_session_bounds_utc(day: date, venue: str = "XVIL"):
     evidence = payload.get("venue_coverage", {}).get(mic, {})
     if evidence.get("official_source"):
         return session_bounds_utc(day, mic)
-    if day.year == 2026 and mic in _REVIEWED_BALTIC_2026:
+    reviewed = _REVIEWED_BALTIC.get(day.year, {})
+    if mic in reviewed:
         closures = payload.get("exchange_holidays_by_venue", {}).get(mic)
         half_days = payload.get("half_days_by_venue", {}).get(mic)
         proof = json.dumps([closures, half_days], sort_keys=True, separators=(",", ":"))
-        if hashlib.sha256(proof.encode()).hexdigest() == _REVIEWED_BALTIC_2026[mic]:
+        if hashlib.sha256(proof.encode()).hexdigest() == reviewed[mic]:
             return session_bounds_utc(day, mic)
     raise ValueError(f"No verified exchange calendar for {mic} in {day.year}")
