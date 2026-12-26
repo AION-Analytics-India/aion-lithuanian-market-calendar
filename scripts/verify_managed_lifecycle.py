@@ -1,7 +1,7 @@
 """Real launchd/systemd/Task Scheduler lifecycle, synthetic TLS channel, disposable installs.
 
 Usage: python verify_managed_lifecycle.py WORKSPACE QUARANTINE
-WORKSPACE contains artifacts/1.2.1, lifecycle-dist/1.3.0 and repair-wheelhouse/.
+WORKSPACE contains artifacts/1.2.1, lifecycle-dist/1.3.1 and repair-wheelhouse/.
 Never registers a job other than its hash-derived disposable label. Private
 keys remain in RAM. This is not proof of a live production trust channel.
 """
@@ -20,7 +20,7 @@ if os.name=='nt':
  create_private_directory(R)
 else:R.mkdir(mode=0o700)
 (R/'tmp').mkdir();(R/'home').mkdir();S=R/'served';S.mkdir()
-NEW=W/'lifecycle-dist/aion_lithuanian_market_calendar-1.3.0-py3-none-any.whl';OLD=W/'artifacts/aion_lithuanian_market_calendar-1.2.1-py3-none-any.whl'
+NEW=W/'lifecycle-dist/aion_lithuanian_market_calendar-1.3.1-py3-none-any.whl';OLD=W/'artifacts/aion_lithuanian_market_calendar-1.2.1-py3-none-any.whl'
 RESULT={'started_at':datetime.now(timezone.utc).isoformat(),'platform':platform.platform(),'python':sys.version,'cases':[],'commands':[],'requests':[],'production_changes':False}
 def save(): (R/'RESULTS.json').write_text(json.dumps(RESULT,indent=2)+'\n')
 def record(name,**evidence):
@@ -42,9 +42,9 @@ U=R/'original';run([sys._base_executable,'-m','venv',U],'original-venv');PY=U/('
 def pip(*args,tag):return run([PY,'-m','pip','install','--no-index','--find-links',W/'repair-wheelhouse','--find-links',W/'lifecycle-dist',*args],tag)
 pip(OLD,tag='published-121-install')
 assert run([PY,'-I','-c','import importlib.metadata as m; print(m.version("aion-lithuanian-market-calendar"))'],'published-version').stdout.strip()=='1.2.1'
-pip('--upgrade','aion-lithuanian-market-calendar[updates]==1.3.0',tag='one-time-bootstrap')
+pip('--upgrade','aion-lithuanian-market-calendar[updates]==1.3.1',tag='one-time-bootstrap')
 assert hashlib.sha256(OLD.read_bytes()).hexdigest()=='63ca42b44c2ba28ebc11f7bee8f42f624c72a61091831e8e94edb440b99ce7bc'
-record('published_121_manual_bootstrap_to_actual_candidate',original_version='1.3.0',wheel_sha256=hashlib.sha256(NEW.read_bytes()).hexdigest())
+record('published_121_manual_bootstrap_to_actual_candidate',original_version='1.3.1',wheel_sha256=hashlib.sha256(NEW.read_bytes()).hexdigest())
 key=ec.generate_private_key(ec.SECP256R1());subject=x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'isolated-calendar-lifecycle')]);now=datetime.now(timezone.utc)
 cert=x509.CertificateBuilder().subject_name(subject).issuer_name(subject).public_key(key.public_key()).serial_number(x509.random_serial_number()).not_valid_before(now-timedelta(minutes=2)).not_valid_after(now+timedelta(hours=2)).add_extension(x509.SubjectAlternativeName([x509.IPAddress(ipaddress.ip_address('127.0.0.1'))]),False).add_extension(x509.BasicConstraints(ca=True,path_length=None),True).sign(key,hashes.SHA256())
 pem=cert.public_bytes(serialization.Encoding.PEM);(R/'test-ca.pem').write_bytes(pem)
@@ -93,14 +93,14 @@ def publish(version,wheel,seq,*,signer=RELEASEKEY,kid='release-a',tamper=False):
   parsed=json.loads(raw);parsed['signature']=base64.b64encode(b'x'*64).decode();raw=json.dumps(parsed)
  write('channel.json',raw)
 def synth(version,broken=False):
- files={};old='aion_lithuanian_market_calendar-1.3.0.dist-info';new=f'aion_lithuanian_market_calendar-{version}.dist-info'
+ files={};old='aion_lithuanian_market_calendar-1.3.1.dist-info';new=f'aion_lithuanian_market_calendar-{version}.dist-info'
  with zipfile.ZipFile(NEW) as z:
   for n in z.namelist():
    if n.endswith('/RECORD'):continue
    data=z.read(n)
-   if n==old+'/METADATA':data=data.replace(b'Version: 1.3.0\n',('Version: '+version+'\n').encode())
+   if n==old+'/METADATA':data=data.replace(b'Version: 1.3.1\n',('Version: '+version+'\n').encode())
    if n=='aion_lithuanian_market_calendar/__init__.py':
-    data=data.replace(b'__version__ = "1.3.0"',('__version__ = "'+version+'"').encode())
+    data=data.replace(b'__version__ = "1.3.1"',('__version__ = "'+version+'"').encode())
     if broken:data+=b'\nis_business_day = lambda *args, **kwargs: False\n'
    files[n.replace(old,new)]=data
  table=io.StringIO();wr=csv.writer(table,lineterminator='\n')
@@ -110,7 +110,7 @@ def synth(version,broken=False):
   for n,b in files.items():z.writestr(n,b)
  return p
 POLICY=R/'policy.json';POLICY.write_text(json.dumps({'schema_version':2,'channel':'stable','root_public_key_hex':public(ROOTKEY),'compatible_series':[1,3],'poll_seconds':60,'deployment':'customer-managed','channel_url':URL+'/channel.json','trust_url':URL+'/trust.json','tls_ca_file':str(R/'test-ca.pem'),'allowed_artifact_hosts':['127.0.0.1']}))
-BOOT={'schema_version':1,'project':'aion-lithuanian-market-calendar','approved':True,'approval_id':'explicit-local-bootstrap','version':'1.3.0','artifacts':[item(p) for p in [NEW,*DEPS,*CONTROLLER]]};raw=json.dumps(BOOT).encode();APPROVAL=R/'bootstrap.json';APPROVAL.write_bytes(raw);HASH=hashlib.sha256(raw).hexdigest();MANAGED=R/'managed'
+BOOT={'schema_version':1,'project':'aion-lithuanian-market-calendar','approved':True,'approval_id':'explicit-local-bootstrap','version':'1.3.1','artifacts':[item(p) for p in [NEW,*DEPS,*CONTROLLER]]};raw=json.dumps(BOOT).encode();APPROVAL=R/'bootstrap.json';APPROVAL.write_bytes(raw);HASH=hashlib.sha256(raw).hexdigest();MANAGED=R/'managed'
 def cli(operation,tag,*extra,root=MANAGED,expected=0):return run([PY,'-m','aion_lithuanian_market_calendar.update_lifecycle',operation,'--root',root,*extra],tag,expected=expected,online=True)
 def state():return json.loads((MANAGED/'runtime/CURRENT.json').read_text())
 def receipts():
@@ -127,7 +127,7 @@ def setup(root,install):
  return cli('setup','setup-'+root.name,'--consent',*(['--enable-auto-install'] if install else []),'--policy',POLICY,'--bootstrap-manifest',APPROVAL,'--approved-sha256',HASH,'--wheelhouse',S,'--service-directory',R/('services-'+root.name),root=root)
 created=[]
 try:
- trust();publish('1.3.0',NEW,1)
+ trust();publish('1.3.1',NEW,1)
  no=cli('setup','no-consent','--policy',POLICY,'--bootstrap-manifest',APPROVAL,'--approved-sha256',HASH,'--wheelhouse',S,root=R/'not-consented',expected=None)
  assert no.returncode!=0 and not (R/'not-consented').exists();record('no_supervisor_without_explicit_consent')
  created.append(MANAGED);setup(MANAGED,True)
@@ -141,35 +141,35 @@ try:
  cli('stop','simulated-manager-stop');assert not json.loads(cli('status','status-stopped').stdout)['supervision']['scheduled']
  count=len(receipts());cli('start','simulated-manager-restart','--consent');until(lambda:len(receipts())>count)
  record('simulated_user_manager_restart_resumes_from_persistent_registration')
- patch=synth('1.3.1');publish('1.3.1',patch,2);published=time.time()
- until(lambda:completed('1.3.1'))
+ patch=synth('1.3.2');publish('1.3.2',patch,2);published=time.time()
+ until(lambda:completed('1.3.2'))
  actual=cli('run','managed-application-version','--','-I','-c','import importlib.metadata as m; print(m.version("aion-lithuanian-market-calendar"))').stdout.strip()
  original=run([PY,'-I','-c','import importlib.metadata as m; print(m.version("aion-lithuanian-market-calendar"))'],'original-still-130').stdout.strip()
- assert actual=='1.3.1' and original=='1.3.0'
+ assert actual=='1.3.2' and original=='1.3.1'
  cli('run','managed-application-smoke','--','-I','-c','from aion_lithuanian_market_calendar import is_business_day;assert is_business_day("2026-04-03");print("PASS")')
  record('unattended_os_scheduled_signed_patch_runs_in_managed_application',managed_version=actual,original_version=original,elapsed_seconds=time.time()-published,manual_check_after_publication=False)
  cli('stop','pause-schedule-for-negative-tests')
- before=state();publish('1.3.2',synth('1.3.2'),3,tamper=True)
+ before=state();publish('1.3.3',synth('1.3.3'),3,tamper=True)
  bad=cli('check','invalid-signature',expected=1);assert state()==before;record('invalid_signature_rejected_no_promotion',output=bad.stdout.strip())
  publish('1.4.0',synth('1.4.0'),4)
  bad=cli('check','incompatible-series',expected=1);assert state()==before;record('incompatible_minor_release_rejected',output=bad.stdout.strip())
- publish('1.3.2',synth('1.3.2'),5)
+ publish('1.3.3',synth('1.3.3'),5)
  cli('start','start-for-interruption','--consent')
- until(lambda:any(x.get('status')=='attempted' and x.get('target')=='1.3.2' for x in receipts()))
+ until(lambda:any(x.get('status')=='attempted' and x.get('target')=='1.3.3' for x in receipts()))
  cfg=json.loads((MANAGED/'SUPERVISOR.json').read_text());label=cfg['service']['label']
  if platform.system()=='Linux':run(['systemctl','--user','kill','--signal=SIGKILL','--kill-whom=all',label+'.service'],'kill-only-owned-service',online=True)
  elif platform.system()=='Windows':cli('stop','terminate-owned-windows-task');cli('start','resume-owned-windows-task','--consent')
  else:run(['launchctl','kill','SIGKILL','gui/'+str(os.getuid())+'/'+label],'kill-only-owned-service',online=True)
  assert state()==before
- until(lambda:completed('1.3.2'))
+ until(lambda:completed('1.3.3'))
  assert any(x.get('status')=='interrupted_operation_recovered' for x in receipts())
  record('os_next_tick_recovers_killed_install_without_manual_lock_removal',installed=state()['version'])
- cli('stop','pause-after-recovery');before=state();publish('1.3.3',synth('1.3.3',broken=True),6)
+ cli('stop','pause-after-recovery');before=state();publish('1.3.4',synth('1.3.4',broken=True),6)
  cli('check','failed-real-calendar-health',expected=1);assert state()==before;record('failed_calendar_health_preserves_active_runtime')
- cli('rollback','actual-rollback');assert state()['version']=='1.3.1';record('verified_rollback_to_previous_accepted_runtime')
+ cli('rollback','actual-rollback');assert state()['version']=='1.3.2';record('verified_rollback_to_previous_accepted_runtime')
  nextkey=ed25519.Ed25519PrivateKey.generate();trust(2,nextkey,'release-b',['release-a'])
- publish('1.3.2',synth('1.3.2'),7,signer=nextkey,kid='release-b');cli('check','rotated-key-install');assert state()['version']=='1.3.2'
- publish('1.3.3',synth('1.3.3'),8);before=state();cli('check','revoked-key-refused',expected=1);assert state()==before
+ publish('1.3.3',synth('1.3.3'),7,signer=nextkey,kid='release-b');cli('check','rotated-key-install');assert state()['version']=='1.3.3'
+ publish('1.3.4',synth('1.3.4'),8);before=state();cli('check','revoked-key-refused',expected=1);assert state()==before
  record('root_signed_release_key_rotation_and_revocation_enforced')
  cli('disable','disable-supervisor');disabled=json.loads(cli('status','disabled-status').stdout);assert not disabled['automatic_installation_enabled'] and not disabled['supervision']['scheduled']
  request_count=len(RESULT['requests']);r=cli('check','disabled-check');assert json.loads(r.stdout)['status']=='disabled' and len(RESULT['requests'])==request_count
@@ -178,10 +178,10 @@ try:
  assert not list(Path(cfg['service']['directory']).glob(cfg['service']['label']+'*'))
  record('uninstall_removes_owned_supervisor_files_preserves_runtime_receipts')
  # Real second onboarding with notifications only; no installation flag.
- trust(3,nextkey,'release-b',['release-a']);publish('1.3.2',synth('1.3.2'),9,signer=nextkey,kid='release-b')
+ trust(3,nextkey,'release-b',['release-a']);publish('1.3.3',synth('1.3.3'),9,signer=nextkey,kid='release-b')
  notify=R/'notify-managed';created.append(notify);setup(notify,False)
  p=notify/'runtime/upgrades.jsonl';until(lambda:p.exists() and any(json.loads(s).get('status')=='update_available' for s in p.read_text().splitlines()))
- assert json.loads((notify/'runtime/CURRENT.json').read_text())['version']=='1.3.0';record('notification_only_onboarding_does_not_install_available_release')
+ assert json.loads((notify/'runtime/CURRENT.json').read_text())['version']=='1.3.1';record('notification_only_onboarding_does_not_install_available_release')
  cli('offline','offline-stop',root=notify);requests=len(RESULT['requests']);out=cli('check','offline-check',root=notify);assert json.loads(out.stdout)['status']=='offline' and len(RESULT['requests'])==requests;record('offline_no_network_no_install')
  cli('uninstall','notify-uninstall',root=notify)
  if os.name=='nt':
