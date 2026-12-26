@@ -18,3 +18,9 @@ Verified the published 1.3.0 registry record and current canonical README. Corre
 ## 2026-12-06 - README: the first useful check comes before the release notes
 
 Owner request to fix developer discovery. The two-line "First useful check" example was at line 77, below the release notes and the 1.2.1 correction notice; it is now the first section, before "Where this package lives". Pure move: no line was added, removed or reworded (checked by script), so no new Lithuanian text needs review. The example's two results were re-run against 1.3.0 from PyPI on 6 December 2026 (True, False). The PyPI page keeps the 1.3.0 README until the next release. NO_MAP_IMPACT: README and this journal only.
+
+## 2026-11-23 - Linux checkout reconciliation
+
+Integrated the 1.3.0 published history with the Mac maintainer changes. The earlier 1.2.2 documentation experiment is retained in local history. Checked the working source and the PyPI 1.3.0 wheel against the public dataset using fresh caches. Both adopted the November generation from a September baseline and retained it offline. Verified the bundle, each downloaded year, Riga/Vilnius differences, year-end closures and a TARGET settlement exception. The production publisher's manifest and venue validation passed. The daily source-discovery gap predates this checkout move. See SITE_MAP.md for the producer boundary and observed status.
+
+Python 3.12 on Linux passed all 188 package tests, including the full-year 19-venue regression. The first run reached its five-minute wall-clock limit. The rerun completed in 506.61 seconds with the same CPU limit. The publisher also passed its four venue tests. First use of the released wheel fetched the manifest and both year files, selected the verified cache and suppressed a repeat fetch inside the daily interval.

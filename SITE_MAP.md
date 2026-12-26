@@ -103,3 +103,9 @@ LT-PUBLISH: verify-review.yml builds once; scripts/verify_publication_gate.py co
 ## 16 November 2026 - publication documentation closure
 
 CAL-PUBLIC-DOCS: [publication status](docs/PUBLICATION_STATUS_20261116.md) records provider URLs, verified release identities, documentation mirrors and immutable PyPI-description limitations. Calendar algorithms, datasets, API contracts and updater activation are unchanged. Historical candidate results above are not current publication status.
+
+### Publisher and client verification, 23 November 2026
+
+The public `lt/` manifest and the two year files form the client data feed. A fresh Linux client upgraded from the September bundle to dataset `2026.11.15.1`, verified both payloads and used the cache offline. The same checks passed with the published 1.3.0 wheel. All 39 venue/date pairs from the official 2026 Nasdaq Baltic table matched the publisher's reviewed reference.
+
+The shared publisher's default branch has a monthly manifest check. Its latest push-triggered run passed. The daily official-source discovery workflow exists on a review branch. GitHub reported zero scheduled discovery runs. A manual probe on Linux retrieved Baltic candidates but reported three unavailable sources, including Seimas. Maintainers must review changes before publication. The package checks for published data when used. It does not schedule publisher work.
